@@ -1,4 +1,4 @@
-package com.example.mobileprojectmanga.app
+package com.example.mobileprojectmanga.components
 
 import com.example.mobileprojectmanga.data.MangaCard
 

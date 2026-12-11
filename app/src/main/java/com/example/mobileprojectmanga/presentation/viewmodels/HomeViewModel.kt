@@ -1,10 +1,8 @@
 package com.example.mobileprojectmanga.presentation.viewmodels
 
-import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.mobileprojectmanga.app.Filter
-import com.example.mobileprojectmanga.data.MangaCard
+import com.example.mobileprojectmanga.components.Filter
 import com.example.mobileprojectmanga.repositories.MangaRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
