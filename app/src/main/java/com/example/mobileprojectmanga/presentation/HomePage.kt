@@ -2,6 +2,7 @@ package com.example.mobileprojectmanga.presentation
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Divider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -11,8 +12,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
-import com.example.mobileprojectmanga.app.AppButton
-import com.example.mobileprojectmanga.app.Filter
+import com.example.mobileprojectmanga.components.AppButton
+import com.example.mobileprojectmanga.components.Filter
 import com.example.mobileprojectmanga.presentation.viewmodels.HomeViewModel
 
 @Composable
@@ -48,6 +49,12 @@ fun HomeListPage(onItemClick: Any,
                 modifier = Modifier.padding(top=30.dp)
             ){
                 homeViewModel.fetchMangaList(filter)
+            }
+            uiState.value.mangaList.forEach { manga ->
+                Divider(thickness = 5.dp, color = Color.Black)
+                Text(
+                    text = "Titre: ${manga.title}"
+                )
             }
         }
     }
