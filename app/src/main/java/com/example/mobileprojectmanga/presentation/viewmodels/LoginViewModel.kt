@@ -31,10 +31,10 @@ class LoginViewModel (
             _uiState.update { it.copy(isLoading = true, error = null) }
             val result = authRepository.login(state.email, state.password)
 
-            _uiState.update {
+            _uiState.update {currentState ->
                 result.fold(
-                    onSuccess = { it.copy(isLoading = false, isLoggedIn = true) },
-                    onFailure = { it.copy(isLoading = false, error = it.message) }
+                    onSuccess = { currentState.copy(isLoading = false, isLoggedIn = true) },
+                    onFailure = { currentState.copy(isLoading = false, error = it.message) }
                 )
             }
         }
