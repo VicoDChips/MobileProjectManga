@@ -19,13 +19,14 @@ class HomeViewModel(private val mangaRepository: MangaRepository = MangaReposito
     val uiState: StateFlow<HomeUIState> = _uiState.asStateFlow()
 
     fun fetchMangaList(
-        filter: Filter
+        filter: Filter,
+        page: Int = 1
     ){
         viewModelScope.launch {
             _uiState.update {currentState ->
                 currentState.copy(isLoading=true)
             }
-            val result = mangaRepository.getManga()
+            val result = mangaRepository.getManga(page)
 
             result.fold(
                 onSuccess = { data ->

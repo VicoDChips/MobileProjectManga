@@ -8,9 +8,9 @@ object MangaRepository {
 
     val networkService = NetworkDataSource.mangaService
 
-    suspend fun getManga(): Result<List<MangaCard>>{
+    suspend fun getManga(page: Int = 1): Result<List<MangaCard>>{
         try {
-            val cards = networkService.getMangaCards().data
+            val cards = networkService.getMangaCards(page).data
             Log.v("getManga", cards.toString())
             // TODO Save in database
             return Result.success(cards)

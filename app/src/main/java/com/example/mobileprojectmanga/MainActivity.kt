@@ -112,7 +112,7 @@ fun MangaAppMain() {
             rememberNavBackStack(ProfileScreen)
 
 
-        Box(Modifier.padding(horizontal = 8.dp, vertical = 40.dp)) {
+        Box(Modifier.padding(vertical = 40.dp)) {
             when (selectedTab) {
                 Tab.HOME -> HomeTabNavDisplay(homeBackStack)
                 Tab.LIBRARY -> NavDisplay(
