@@ -1,7 +1,6 @@
 package com.example.mobileprojectmanga.presentation.viewmodels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.room.util.copy
 import com.example.mobileprojectmanga.repositories.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,6 +12,13 @@ class LoginViewModel (
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val hasActiveSession = authRepository.hasActiveSession()
+            _uiState.update { it.copy(isLoggedIn = hasActiveSession, isCheckingSession = false) }
+        }
+    }
 
     fun onEmailChanged(email: String) {
         _uiState.value = _uiState.value.copy(email = email)

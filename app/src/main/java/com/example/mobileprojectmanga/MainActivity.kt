@@ -5,13 +5,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -20,6 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.runtime.remember
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -36,6 +41,10 @@ import com.example.mobileprojectmanga.presentation.HomeDetailPage
 import com.example.mobileprojectmanga.presentation.HomeListPage
 import com.example.mobileprojectmanga.presentation.ProfilePage
 import com.example.mobileprojectmanga.presentation.LibraryPage
+import com.example.mobileprojectmanga.presentation.LoginPage
+import com.example.mobileprojectmanga.presentation.viewmodels.LoginViewModel
+import com.example.mobileprojectmanga.presentation.viewmodels.LoginViewModelFactory
+import com.example.mobileprojectmanga.repositories.FirebaseAuthRepository
 import com.example.mobileprojectmanga.ui.theme.MobileProjectMangaTheme
 
 class MainActivity : ComponentActivity() {
@@ -44,9 +53,24 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MobileProjectMangaTheme {
-                MangaAppMain()
+                AppRoot()
             }
         }
+    }
+}
+
+@Composable
+fun AppRoot() {
+    val factory = remember {
+        LoginViewModelFactory(FirebaseAuthRepository())
+    }
+    val loginViewModel: LoginViewModel = viewModel(factory = factory)
+    val state by loginViewModel.uiState.collectAsState()
+
+    when{
+        state.isCheckingSession -> CircularProgressIndicator()
+        state.isLoggedIn -> MangaAppMain()
+        else -> LoginPage(viewModel = loginViewModel)
     }
 }
 
